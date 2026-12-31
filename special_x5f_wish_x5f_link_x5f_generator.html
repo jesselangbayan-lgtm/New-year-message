@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Wish - Happy New Year 2027</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    @import none;
+    
+    :root {
+        --primary: #dc2626;
+        --secondary: #16a34a;
+        --accent: #fbbf24;
+    }
+    
+    * {
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .font-fancy {
+        font-family: 'Pacifico', cursive;
+    }
+    
+    .font-hand {
+        font-family: 'Dancing Script', cursive;
+    }
+    
+    body {
+        background: radial-gradient(ellipse at bottom, #142b59 0%, #071329 55%, #020611 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+    
+    .theme-newyear2027 {
+        --primary: #f5c542;
+        --secondary: #18c8d8;
+        --accent: #ff4fa3;
+    }
+
+    #celebration-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    
+    .theme-birthday {
+        --primary: #ec4899;
+        --secondary: #8b5cf6;
+        --accent: #fcd34d;
+    }
+    
+    .theme-love {
+        --primary: #ef4444;
+        --secondary: #f43f5e;
+        --accent: #fda4af;
+    }
+    
+    .theme-thankyou {
+        --primary: #0ea5e9;
+        --secondary: #14b8a6;
+        --accent: #fbbf24;
+    }
+    
+    .glass {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .snowflake {
+        position: fixed;
+        color: #fff;
+        opacity: 0.7;
+        font-size: 1em;
+        animation: fall linear infinite;
+        pointer-events: none;
+        z-index: 1;
+    }
+    
+    @keyframes fall {
+        to {
+            transform: translateY(100vh) rotate(360deg);
+        }
+    }
+    
+    .envelope-container {
+        perspective: 1000px;
+    }
+    
+    .envelope {
+        position: relative;
+        width: 320px;
+        height: 200px;
+        max-width: 90vw;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transition: transform 0.6s;
+    }
+    
+    .envelope:hover {
+        transform: translateY(-10px);
+    }
+    
+    .envelope.open .envelope-flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+    }
+    
+    .envelope.open .letter {
+        transform: translateY(-80px);
+        opacity: 1;
+    }
+    
+    .envelope-flap {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100px;
+        background: var(--primary);
+        clip-path: polygon(0 0, 50% 50%, 100% 0);
+        transform-origin: top;
+        transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        z-index: 3;
+    }
+    
+    .envelope-body {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 150px;
+        background: var(--secondary);
+        border-radius: 0 0 8px 8px;
+        z-index: 2;
+    }
+    
+    .envelope-front {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 150px;
+        background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+        border-radius: 0 0 8px 8px;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .letter {
+        position: absolute;
+        bottom: 20px;
+        left: 5%;
+        width: 90%;
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        opacity: 0;
+        transform: translateY(0);
+        transition: all 0.8s 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        z-index: 1;
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+    
+    @keyframes pop {
+        0% { transform: scale(0); opacity: 0; }
+        80% { transform: scale(1.1); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .float-animation {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .bounce-animation {
+        animation: bounce 2s ease-in-out infinite;
+    }
+    
+    .pop-in {
+        animation: pop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: var(--accent);
+        position: absolute;
+        animation: confetti-fall 3s linear;
+        pointer-events: none;
+    }
+    
+    @keyframes confetti-fall {
+        to {
+            transform: translateY(100vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+    
+    .chat-preview {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    
+    .theme-btn.active {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 3px rgba(255,255,255,0.5);
+    }
+    
+    @media (max-width: 640px) {
+        .envelope {
+            width: 280px;
+            height: 180px;
+        }
+        
+        .envelope-body, .envelope-front {
+            height: 130px;
+        }
+        
+        .letter {
+            padding: 15px;
+            max-height: 350px;
+        }
+    }
+</style>
+</head>
+<body class="theme-newyear2027">
+    <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+    <div id="snow-container"></div>
+    
+    <!-- Main Container -->
+    <div class="min-h-screen py-8 px-4 relative z-10">
+        <!-- Header -->
+        <div class="max-w-6xl mx-auto mb-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-fancy text-white mb-2 drop-shadow-lg">
+                <i class="fas fa-star text-yellow-300"></i> Special Wish 2027
+            </h1>
+            <p class="text-white/90 text-lg">Send sparkling New Year 2027 wishes with flying drones and spectacular fireworks</p>
+        </div>
+
+        <!-- Creator Mode -->
+        <div id="creator-mode" class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Form Section -->
+                <div class="glass rounded-2xl p-6 md:p-8 shadow-2xl">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-magic text-purple-600"></i> Create Your Card
+                    </h2>
+                    
+                    <form id="greeting-form" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-user text-blue-500"></i> Your Name (Sender)
+                            </label>
+                            <input type="text" id="sender-name" 
+                                class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition"
+                                placeholder="John Doe" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-heart text-pink-500"></i> Recipient Name
+                            </label>
+                            <input type="text" id="recipient-name" 
+                                class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition"
+                                placeholder="Jane Smith" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-comment-dots text-green-500"></i> Your Message
+                            </label>
+                            <textarea id="custom-message" rows="4"
+                                class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition resize-none"
+                                placeholder="May 2027 bring you happiness, good health, success, and countless blessings!" required></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-sparkles text-orange-500"></i> Celebration Theme
+                            </label>
+                            <div class="grid grid-cols-1 gap-3">
+                                <button type="button" class="theme-btn active px-4 py-4 rounded-lg font-bold text-white bg-gradient-to-r from-indigo-900 via-purple-700 to-amber-500 transition" data-theme="newyear2027">
+                                    <i class="fas fa-drone"></i> 🎆 New Year 2027 — Drone Light Show & Fireworks ✨
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-image text-purple-500"></i> Upload Image (Optional)
+                            </label>
+                            <input type="file" id="image-upload" accept="image/*"
+                                class="w-full px-4 py-2 rounded-lg border-2 border-gray-200 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 cursor-pointer">
+                            <div id="image-preview" class="mt-3 hidden">
+                                <img id="preview-img" class="w-32 h-32 object-cover rounded-lg border-2 border-purple-200" alt="Preview">
+                                <button type="button" id="remove-image" class="mt-2 text-sm text-red-600 hover:text-red-800">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" 
+                            class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-4 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition">
+                            <i class="fas fa-wand-magic-sparkles"></i> Generate Card Link
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="space-y-6">
+                    <!-- Chat Preview -->
+                    <div class="glass rounded-2xl p-6 shadow-2xl">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800 flex items-center gap-2">
+                            <i class="fab fa-facebook-messenger text-blue-600"></i> Messenger Preview
+                        </h3>
+                        <div class="chat-preview">
+                            <div class="bg-white rounded-xl p-4 flex items-center gap-3">
+                                <div id="preview-icon" class="w-16 h-16 rounded-lg bg-gradient-to-br from-red-500 to-green-500 flex items-center justify-center text-3xl">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-semibold text-gray-800 text-sm">Special Wish</p>
+                                    <p class="text-gray-600 text-xs mt-1">
+                                        <span id="preview-sender">Someone</span> sent you a special surprise message 💌. Open it
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Share Section -->
+                    <div id="share-section" class="glass rounded-2xl p-6 shadow-2xl hidden">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800 flex items-center gap-2">
+                            <i class="fas fa-share-nodes text-green-600"></i> Share Your Card
+                        </h3>
+                        
+                        <div class="bg-gray-50 rounded-lg p-3 mb-4 flex items-center gap-2 border border-gray-200">
+                            <input type="text" id="share-url" readonly 
+                                class="flex-1 bg-transparent text-sm text-gray-700 outline-none">
+                            <button id="copy-btn" 
+                                class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition text-sm font-semibold">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="share-message" class="block text-sm font-semibold text-gray-700 mb-2">Ready-to-send message</label>
+                            <textarea id="share-message" rows="3" readonly class="w-full px-3 py-2 rounded-lg border border-gray-200 bg-white text-sm"></textarea>
+                            <button id="copy-message-btn" type="button" class="mt-2 px-4 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 text-sm font-semibold"><i class="fas fa-copy"></i> Copy Message</button>
+                        </div>
+                        <p id="hosting-note" class="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4 hidden"></p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="messenger-share" 
+                                class="px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold flex items-center justify-center gap-2">
+                                <i class="fab fa-facebook-messenger"></i> Messenger
+                            </button>
+                            <button id="whatsapp-share" 
+                                class="px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition font-semibold flex items-center justify-center gap-2">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewer Mode -->
+        <div id="viewer-mode" class="max-w-4xl mx-auto hidden">
+            <div class="glass rounded-3xl p-8 md:p-12 shadow-2xl">
+                <div class="text-center mb-8">
+                    <div id="viewer-icon" class="inline-block mb-4 float-animation">
+                        <i class="fas fa-gift text-6xl md:text-8xl" style="color: var(--accent)"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-fancy mb-2" id="viewer-greeting" style="color: var(--primary)">
+                        Happy New Year 2027!
+                    </h2>
+                    <p class="text-gray-600 text-lg">
+                        A New Year 2027 message from <span class="font-bold" id="viewer-sender" style="color: var(--secondary)">Someone</span>
+                    </p>
+                </div>
+
+                <div class="flex justify-center mb-6">
+                    <div class="envelope-container">
+                        <div class="envelope" id="envelope">
+                            <div class="envelope-flap"></div>
+                            <div class="envelope-body"></div>
+                            <div class="envelope-front">
+                                <i class="fas fa-envelope-open-text text-4xl md:text-5xl text-white/80"></i>
+                            </div>
+                            <div class="letter">
+                                <div id="viewer-message-img" class="mb-4 hidden">
+                                    <img id="viewer-img" class="w-full rounded-lg max-h-64 object-cover" alt="Custom greeting">
+                                </div>
+                                <div class="text-center mb-4">
+                                    <h3 class="text-2xl font-hand mb-2" id="viewer-recipient" style="color: var(--primary)">Dear Friend,</h3>
+                                </div>
+                                <p class="text-gray-700 text-lg leading-relaxed font-hand text-xl md:text-2xl" id="viewer-message">
+                                    Your message here...
+                                </p>
+                                <div class="mt-6 text-right">
+                                    <p class="text-gray-600">With love,</p>
+                                    <p class="font-hand text-2xl" id="viewer-sender-sig" style="color: var(--secondary)">Sender Name</p>
+                                </div>
+                                <div id="theme-decoration" class="text-center mt-4 text-4xl bounce-animation"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-gray-600 mb-4">Click the envelope to open your message ✨</p>
+                    <button id="create-own-btn" 
+                        class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition">
+                        <i class="fas fa-plus-circle"></i> Create Your Own Card
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themes = {
+            newyear2027: {
+                primary: '#f5c542',
+                secondary: '#18c8d8',
+                accent: '#ff4fa3',
+                greeting: 'Happy New Year 2027!',
+                decoration: '🚁✨🎆🎇🥂🎉',
+                icon: 'fa-star'
+            },
+            // Keep compatibility with older saved Christmas card links.
+            christmas: {
+                primary: '#f5c542', secondary: '#18c8d8', accent: '#ff4fa3',
+                greeting: 'Happy New Year 2027!', decoration: '🚁✨🎆🎇🥂🎉', icon: 'fa-star'
+            }
+        };
+
+        let currentTheme = 'newyear2027';
+        let uploadedImageData = null;
+
+        // Theme selection
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentTheme = this.dataset.theme;
+                updateTheme();
+                updatePreview();
+            });
+        });
+
+        function updateTheme() {
+            document.body.className = `theme-${currentTheme}`;
+            const theme = themes[currentTheme];
+            document.documentElement.style.setProperty('--primary', theme.primary);
+            document.documentElement.style.setProperty('--secondary', theme.secondary);
+            document.documentElement.style.setProperty('--accent', theme.accent);
+            
+            // Update preview icon
+            const previewIcon = document.getElementById('preview-icon');
+            previewIcon.innerHTML = `<i class="fas ${theme.icon} text-white"></i>`;
+            previewIcon.style.background = `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`;
+        }
+
+        // Image upload
+        document.getElementById('image-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedImageData = event.target.result;
+                    document.getElementById('preview-img').src = uploadedImageData;
+                    document.getElementById('image-preview').classList.remove('hidden');
+                    
+                    // Update chat preview
+                    const previewIcon = document.getElementById('preview-icon');
+                    previewIcon.innerHTML = `<img src="${uploadedImageData}" class="w-full h-full object-cover rounded-lg" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('remove-image').addEventListener('click', function() {
+            uploadedImageData = null;
+            document.getElementById('image-upload').value = '';
+            document.getElementById('image-preview').classList.add('hidden');
+            updatePreview();
+        });
+
+        // Update live preview
+        ['sender-name', 'recipient-name', 'custom-message'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updatePreview);
+        });
+
+        function updatePreview() {
+            const sender = document.getElementById('sender-name').value || 'Someone';
+            document.getElementById('preview-sender').textContent = sender;
+            
+            if (!uploadedImageData) {
+                updateTheme();
+            }
+        }
+
+        // Encode/decode UTF-8 safely (supports emoji and Filipino characters).
+        function encodeCardData(data) {
+            const bytes = new TextEncoder().encode(JSON.stringify(data));
+            let binary = '';
+            for (let i = 0; i < bytes.length; i += 0x8000) {
+                binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+        }
+
+        function decodeCardData(encoded) {
+            const normalized = encoded.replace(/-/g, '+').replace(/_/g, '/');
+            const binary = atob(normalized + '='.repeat((4 - normalized.length % 4) % 4));
+            const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+            return JSON.parse(new TextDecoder().decode(bytes));
+        }
+
+        // Reduce uploaded images so the share URL remains more manageable.
+        async function optimizeImage(dataUrl) {
+            return new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxSide = 800;
+                    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                    canvas.height = Math.max(1, Math.round(img.height * scale));
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg', 0.72));
+                };
+                img.onerror = () => resolve(null);
+                img.src = dataUrl;
+            });
+        }
+
+        document.getElementById('greeting-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const sender = document.getElementById('sender-name').value.trim();
+            const recipient = document.getElementById('recipient-name').value.trim();
+            const message = document.getElementById('custom-message').value.trim();
+            if (!sender || !recipient || !message) {
+                alert('Please enter your name, the recipient name, and your message.');
+                return;
+            }
+
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalButton = submitButton.innerHTML;
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating link...';
+
+            try {
+                let image = uploadedImageData;
+                if (image) image = await optimizeImage(image);
+                const data = { sender, recipient, message, theme: currentTheme, image: image || null };
+                const encoded = encodeCardData(data);
+                const baseUrl = window.location.href.split('#')[0];
+                const url = `${baseUrl}#card=${encoded}`;
+                document.getElementById('share-url').value = url;
+                document.getElementById('share-message').value = `Hi ${recipient}! 💌\n\n${sender} sent you a special ${themes[currentTheme].greeting} message. Open your greeting card here:\n${url}\n\nWishing you an amazing 2027 filled with joy, peace, and success! 🎆`;
+                document.getElementById('share-section').classList.remove('hidden');
+                document.getElementById('share-section').classList.add('pop-in');
+
+                const note = document.getElementById('hosting-note');
+                if (window.location.protocol === 'file:') {
+                    note.textContent = 'This app is currently opened from your device. The generated address is only a local file address and other people cannot open it. Upload this HTML file to a public web host (HTTPS) first; then generate the card link again.';
+                    note.classList.remove('hidden');
+                } else if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
+                    note.textContent = 'For reliable sharing, host this page on an HTTPS website. Some messaging apps may block non-secure links.';
+                    note.classList.remove('hidden');
+                } else {
+                    note.classList.add('hidden');
+                }
+                document.getElementById('share-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } catch (err) {
+                console.error('Card creation failed:', err);
+                alert('Sorry, the card link could not be created. Please try a smaller image or remove the image and try again.');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButton;
+            }
+        });
+
+        async function copyText(text) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const temp = document.createElement('textarea');
+                    temp.value = text;
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    const ok = document.execCommand('copy');
+                    temp.remove();
+                    if (!ok) throw new Error('Copy command failed');
+                }
+                return true;
+            } catch (err) {
+                console.error('Clipboard error:', err);
+                return false;
+            }
+        }
+
+        document.getElementById('copy-btn').addEventListener('click', async function() {
+            const ok = await copyText(document.getElementById('share-url').value);
+            this.innerHTML = ok ? '<i class="fas fa-check"></i> Copied!' : '<i class="fas fa-exclamation-circle"></i> Select and copy';
+            setTimeout(() => { this.innerHTML = '<i class="fas fa-copy"></i> Copy'; }, 2200);
+        });
+
+        document.getElementById('copy-message-btn').addEventListener('click', async function() {
+            const ok = await copyText(document.getElementById('share-message').value);
+            this.innerHTML = ok ? '<i class="fas fa-check"></i> Message Copied!' : '<i class="fas fa-exclamation-circle"></i> Select and copy';
+            setTimeout(() => { this.innerHTML = '<i class="fas fa-copy"></i> Copy Message'; }, 2200);
+        });
+
+        document.getElementById('messenger-share').addEventListener('click', function() {
+            const url = document.getElementById('share-url').value;
+            const text = document.getElementById('share-message').value;
+            // Messenger's send dialog requires a registered Facebook app ID; use its share endpoint.
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text.replace(url, '').trim())}`, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('whatsapp-share').addEventListener('click', function() {
+            const text = document.getElementById('share-message').value;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        });
+
+        // Load card from URL
+        function loadCardFromURL() {
+            const hash = window.location.hash;
+            if (hash.startsWith('#card=')) {
+                try {
+                    const encoded = hash.substring(6);
+                    const decoded = decodeCardData(encoded);
+                    if (!decoded || typeof decoded !== 'object' || !themes[decoded.theme] || typeof decoded.sender !== 'string' || typeof decoded.recipient !== 'string' || typeof decoded.message !== 'string') throw new Error('Invalid card data');
+                    
+                    document.getElementById('creator-mode').classList.add('hidden');
+                    document.getElementById('viewer-mode').classList.remove('hidden');
+                    
+                    const theme = themes[decoded.theme] || themes.newyear2027;
+                    currentTheme = decoded.theme === 'christmas' ? 'newyear2027' : (themes[decoded.theme] ? decoded.theme : 'newyear2027');
+                    document.body.className = `theme-${currentTheme}`;
+                    document.documentElement.style.setProperty('--primary', theme.primary);
+                    document.documentElement.style.setProperty('--secondary', theme.secondary);
+                    document.documentElement.style.setProperty('--accent', theme.accent);
+                    
+                    document.getElementById('viewer-greeting').textContent = theme.greeting;
+                    document.getElementById('viewer-sender').textContent = decoded.sender;
+                    document.getElementById('viewer-sender-sig').textContent = decoded.sender;
+                    document.getElementById('viewer-recipient').textContent = `Dear ${decoded.recipient},`;
+                    document.getElementById('viewer-message').textContent = decoded.message;
+                    document.getElementById('viewer-icon').innerHTML = `<i class="fas ${theme.icon} bounce-animation" style="color: ${theme.accent}"></i>`;
+                    document.getElementById('theme-decoration').textContent = theme.decoration;
+                    
+                    if (typeof decoded.image === 'string' && decoded.image.startsWith('data:image/')) {
+                        document.getElementById('viewer-img').src = decoded.image;
+                        document.getElementById('viewer-message-img').classList.remove('hidden');
+                    }
+                    
+                    // Auto open envelope after 1s
+                    setTimeout(() => {
+                        document.getElementById('envelope').classList.add('open');
+                        createConfetti();
+                    }, 1000);
+                    
+                } catch (e) {
+                    console.error('Failed to load card:', e);
+                }
+            }
+        }
+
+        // Envelope interaction
+        document.getElementById('envelope')?.addEventListener('click', function() {
+            this.classList.toggle('open');
+            if (this.classList.contains('open')) {
+                createConfetti();
+            }
+        });
+
+        // Create own button
+        document.getElementById('create-own-btn').addEventListener('click', function() {
+            window.location.hash = '';
+            window.location.reload();
+        });
+
+        // Confetti effect
+        function createConfetti() {
+            const active = themes[currentTheme] || themes.newyear2027;
+            const colors = [active.primary, active.secondary, active.accent];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // New Year 2027 night sky: animated fireworks and a coordinated drone light show.
+        function startNewYearShow() {
+            const canvas = document.getElementById('celebration-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w = 0, h = 0, lastLaunch = 0;
+            const sparks = [];
+            const drones = Array.from({length: 22}, (_, i) => ({
+                phase: i * 0.34, color: ['#ffd84d','#35e8ff','#ff5db1','#ffffff'][i % 4]
+            }));
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = window.innerWidth; h = window.innerHeight;
+                canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            function burst(x, y) {
+                const colors = ['#ffd84d','#35e8ff','#ff5db1','#ffffff','#a78bfa'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                for (let i = 0; i < 62; i++) {
+                    const a = Math.PI * 2 * i / 62;
+                    const speed = 1.1 + Math.random() * 3.1;
+                    sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:55+Math.random()*25,max:80,color});
+                }
+            }
+            function frame(t) {
+                ctx.clearRect(0,0,w,h);
+                if (t - lastLaunch > 1150) { burst(w*(0.15+Math.random()*0.7), h*(0.12+Math.random()*0.34)); lastLaunch=t; }
+                // Firework particles
+                for (let i=sparks.length-1;i>=0;i--) {
+                    const p=sparks[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=0.018; p.vx*=0.992; p.life--;
+                    ctx.globalAlpha=Math.max(0,p.life/p.max); ctx.fillStyle=p.color;
+                    ctx.beginPath(); ctx.arc(p.x,p.y,2.1,0,Math.PI*2); ctx.fill();
+                    if(p.life<=0) sparks.splice(i,1);
+                }
+                ctx.globalAlpha=1;
+                // Drone formation moves smoothly across the sky; each drone has a glowing quadcopter silhouette.
+                drones.forEach((d,i)=>{
+                    const x=w*0.5 + Math.sin(t*0.00022+d.phase)*w*0.34;
+                    const y=h*0.25 + Math.sin(t*0.0007+d.phase*1.7)*34 + ((i%5)-2)*10;
+                    ctx.save(); ctx.translate(x,y); ctx.shadowBlur=13; ctx.shadowColor=d.color; ctx.strokeStyle=d.color; ctx.fillStyle=d.color; ctx.lineWidth=2;
+                    ctx.beginPath(); ctx.moveTo(-10,-5); ctx.lineTo(10,5); ctx.moveTo(-10,5); ctx.lineTo(10,-5); ctx.stroke();
+                    [[-11,-7],[11,-7],[-11,7],[11,7]].forEach(([rx,ry])=>{ctx.beginPath();ctx.arc(rx,ry,3,0,Math.PI*2);ctx.fill();});
+                    ctx.beginPath();ctx.arc(0,0,3,0,Math.PI*2);ctx.fill(); ctx.restore();
+                });
+                requestAnimationFrame(frame);
+            }
+            resize(); window.addEventListener('resize', resize); requestAnimationFrame(frame);
+        }
+
+        // Initialize
+        updatePreview();
+        startNewYearShow();
+        loadCardFromURL();
+        window.addEventListener('hashchange', loadCardFromURL);
+    </script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
